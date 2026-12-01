@@ -10,6 +10,7 @@ const attendanceRoutes = require('./attendance.routes');
 const feeRoutes = require('./fee.routes');
 const transportRoutes = require('./transport.routes');
 const usersRoutes = require('./user.routes');
+const academicRoutes = require('./academic.routes');
 
 const router = express.Router();
 
@@ -32,5 +33,6 @@ router.use('/attendance', attendanceRoutes);
 router.use('/fees', feeRoutes);
 router.use('/transport', transportRoutes);
 router.use('/users', usersRoutes);
+router.use('/academics', academicRoutes);
 
 module.exports = router;

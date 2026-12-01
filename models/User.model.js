@@ -1,7 +1,7 @@
 const mongoose = require('mongoose');
 const bcrypt = require('bcryptjs');
 
-const ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'STAFF', 'PARENT', 'DRIVER'];
+const ROLES = ['SUPER_ADMIN', 'SCHOOL_ADMIN', 'TEACHING STAFF', 'NON-TEACHING STAFF', 'PARENT', 'DRIVER'];
 
 const userSchema = new mongoose.Schema(
     {
@@ -9,7 +9,7 @@ const userSchema = new mongoose.Schema(
         name: { type: String, required: true, trim: true },
         email: { type: String, required: true, lowercase: true, trim: true },
         password: { type: String, required: true, minlength: 6, select: false },
-        role: { type: String, enum: ROLES, default: 'STAFF', index: true },
+        role: { type: String, enum: ROLES, index: true },
         phone: { type: String, trim: true },
         refreshToken: { type: String, select: false },
         isActive: { type: Boolean, default: true },
