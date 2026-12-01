@@ -12,6 +12,7 @@ const transportRoutes = require('./transport.routes');
 const usersRoutes = require('./user.routes');
 const academicRoutes = require('./academic.routes');
 const hrRoutes = require('./hr.routes');
+const libraryInventoryRoutes = require('./library-inventory.routes');
 
 const router = express.Router();
 
@@ -36,5 +37,6 @@ router.use('/transport', transportRoutes);
 router.use('/users', usersRoutes);
 router.use('/academics', academicRoutes);
 router.use('/hr', hrRoutes);
+router.use('/library-inventory', libraryInventoryRoutes);
 
 module.exports = router;
