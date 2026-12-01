@@ -11,6 +11,7 @@ const feeRoutes = require('./fee.routes');
 const transportRoutes = require('./transport.routes');
 const usersRoutes = require('./user.routes');
 const academicRoutes = require('./academic.routes');
+const hrRoutes = require('./hr.routes');
 
 const router = express.Router();
 
@@ -34,5 +35,6 @@ router.use('/fees', feeRoutes);
 router.use('/transport', transportRoutes);
 router.use('/users', usersRoutes);
 router.use('/academics', academicRoutes);
+router.use('/hr', hrRoutes);
 
 module.exports = router;
