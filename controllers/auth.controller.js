@@ -99,9 +99,13 @@ const login = async (req, res, next) => {
         user.refreshToken = tokens.refreshToken;
         await user.save({ validateBeforeSave: false });
 
+        // Inside login (after finding user and verifying password):
+        const tenant = await Tenant.findById(user.tenantId).select('name code');
+
         return sendSuccess(res, {
             message: 'Login successful',
             data: {
+                tenant: tenant ? { id: tenant._id, name: tenant.name, code: tenant.code } : null,
                 user: {
                     id: user._id,
                     name: user.name,
@@ -141,6 +145,7 @@ const refreshToken = async (req, res, next) => {
 
 const getMe = async (req, res, next) => {
     try {
+        const tenant = await Tenant.findById(req.user.tenantId).select('name code');
         return sendSuccess(res, {
             data: {
                 id: req.user._id,
@@ -149,6 +154,7 @@ const getMe = async (req, res, next) => {
                 role: req.user.role,
                 tenantId: req.user.tenantId,
                 phone: req.user.phone,
+                tenant: tenant ? { id: tenant._id, name: tenant.name, code: tenant.code } : null,
             },
         });
     } catch (err) {
