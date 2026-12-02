@@ -11,7 +11,7 @@ let ioInstance = null;
 const initSocket = (httpServer) => {
     const io = new Server(httpServer, {
         cors: {
-            origin: env.CLIENT_URL.split(',').map((o) => o.trim()),
+            origin: env.CLIENT_URLS,
             methods: ['GET', 'POST'],
             credentials: true,
         },

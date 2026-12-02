@@ -11,7 +11,7 @@ const app = express();
 app.use(helmet());
 app.use(
     cors({
-        origin: env.CLIENT_URL.split(',').map((o) => o.trim()),
+        origin: env.CLIENT_URLS,
         credentials: true,
     })
 );
